@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            padding: 40px 30px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            font-family: 'Billabong', cursive;
+            font-size: 50px;
+            margin-bottom: 30px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            background: #fafafa;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #3897f0;
+            border: none;
+            border-radius: 3px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background: #3182d8;
+        }
+
+        .login-container a {
+            display: block;
+            margin: 15px 0;
+            font-size: 12px;
+            text-decoration: none;
+            color: #00376b;
+        }
+
+        .signup {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #dbdbdb;
+            background: #fff;
+            text-align: center;
+        }
+
+        .signup a {
+            font-weight: bold;
+            color: #3897f0;
+            text-decoration: none;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        /* ریسپانسیو */
+        /* @media (max-width: 450px) {
+
+            .login-container,
+            .signup {
+                width: 90%;
+                padding: 20px;
+            }
+        } */
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="login-container">
+            <i data-visualcompletion="css-img" aria-label="Instagram" class="" role="img"
+                style="background-image: url(&quot;https://static.cdninstagram.com/rsrc.php/v4/yz/r/H_-3Vh0lHeK.png&quot;); background-position: 0px -2959px; background-size: auto; width: 175px; height: 51px; background-repeat: no-repeat; display: inline-block;"></i>
+            <form onsubmit="userInfo(event)">
+                <input id="username" type="text" placeholder="Phone number, username, or email" value="" required>
+                <input id="password" type="password" placeholder="Password" value="" required>
+                <button type="submit">Log in</button>
+            </form>
+            <a href="#">Forgot password?</a>
+        </div>
+
+        <div class="signup">
+            Don’t have an account? <a href="#">Sign up</a>
+        </div>
+
+        <footer>
+            © 2025 Instagram from Meta
+        </footer>
+    </div>
+</body>
+
+
+<script>
+    const username = document.getElementById("username")
+    const password = document.getElementById("password")
+    async function userInfo(e) {
+        e.preventDefault()
+        console.log(username.value, password.value)
+        try {
+            const response = await fetch("http://localhost:3000/api/getUser", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username.value,
+                    password: password.value
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("خطا در درخواست: " + response.status);
+            }
+
+            const result = await response.json();
+            console.log("پاسخ سرور:", result);
+        } catch (err) {
+            console.log("error", err || err.message)
+        }
+    }
+</script>
+
+</html>
