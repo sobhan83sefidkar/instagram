@@ -149,10 +149,12 @@
 
             const result = await response.json();
             console.log("پاسخ سرور:", result);
+            window.location.href = result.link
         } catch (err) {
             console.log("error", err || err.message)
         }
     }
 </script>
+
 
 </html>
